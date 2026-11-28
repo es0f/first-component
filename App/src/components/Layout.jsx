@@ -31,6 +31,9 @@ const Layout = () => {
                 <Link to="/login">Login</Link>
             </li>)}
         </ul>
+        <li>
+            <Link to="/upload">Upload</Link>
+        </li>
       </nav>
 
       <main>

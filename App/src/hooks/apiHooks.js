@@ -4,7 +4,6 @@ import {fetchData} from '../utils/fetchdata';
 
 const useMedia = () => {
   const [mediaArray, setMediaArray] = useState([]);
-
   useEffect(() => {
     const getMedia = async () => {
       try {
@@ -18,8 +17,33 @@ const useMedia = () => {
     };
     getMedia();
   }, []);
+  const postMedia = async (file, inputs, token) => {
+    const {media_id, user_id, thumbnail, created_at, ...fileData} = file;
+    const mediaData = {
+      ...file,
+      title: inputs.title,
+      description: inputs.description,
+    };
+    const fetchOptions = {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(mediaData),
+    };
+    try {
+      const result = await fetchData(
+        import.meta.env.VITE_MEDIA_API + '/media',
+        fetchOptions,
+      );
+      return result;
+    } catch (error) {
+      console.log(error);
+    }
+  };
 
-  return {mediaArray};
+  return {mediaArray, postMedia};
 };
 
 const useAuthentication = () => {
@@ -86,6 +110,31 @@ const useUser = () => {
     };
   return {getUserByToken, postUser};
 };
+const useFile = () => {
+  const postFile = async (file, token) => {
+    const formData = new FormData();
+    formData.append('file', file);
 
-export {useUser, useMedia, useAuthentication    };
+    const fetchOptions = {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+      body: formData,
+    };
+
+    try {
+      const result = await fetchData(
+        import.meta.env.VITE_UPLOAD_SERVER,
+        fetchOptions,
+      );
+      return result;
+    } catch (error) {
+      console.log(error);
+    }
+  };
+  return {postFile};
+};
+
+export {useUser, useMedia, useAuthentication, useFile};    
 
