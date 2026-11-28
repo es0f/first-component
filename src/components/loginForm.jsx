@@ -1,20 +1,14 @@
 import useForm from '../hooks/formHooks';
-import {useAuthentication} from '../hooks/apiHooks';
+import {useUserContext} from '../hooks/contextHooks';
 const LoginForm = () => {
     const initValues = {
-    username: '',
+    username: '',   
     password: '',
     };
-    const {postLogin} = useAuthentication();
-   const doLogin = async () => {
-    const result = await postLogin(inputs);
-    console.log('Login result:', result);
+   const {handleLogin} = useUserContext();
 
-    if (result?.token) {
-        localStorage.setItem('token', result.token);
-     console.log('Token saved, redirecting...');
-        navigate('/');
-    }
+    const doLogin = async () => {
+        handleLogin(inputs);
     };
 
     const {inputs, handleInputChange, handleSubmit} = useForm(
