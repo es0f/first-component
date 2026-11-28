@@ -3,6 +3,7 @@ import Layout from './components/Layout';
 import Home from './views/Home';
 import Login from './views/login';
 import Logout from './views/logout';
+import Upload from './views/Upload';
 import {UserProvider} from './contexts/UserContext';
 import ProtectedRoute from './components/ProtectedRoute';
 
@@ -14,6 +15,7 @@ const App = () => {
           <Route path="/" element={<Home />} />
           <Route path="/login" element={<Login />} />
           <Route path="/logout" element={<Logout />} />
+          <Route path="/upload" element={<Upload />} />
           <Route path="/profile" element={
             <protectedRoute>
               <Profile />
