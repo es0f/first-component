@@ -1,10 +1,9 @@
 import {useState} from 'react';
 import LoginForm from '../components/loginForm';
-import RegisterForm from '../components/RegisterForm';
+import RegisterForm from '../components/registeredForm';
 
 const Login = () => {
   const [showLogin, setShowLogin] = useState(true);
-
   return (
     <>
       {showLogin ? <LoginForm /> : <RegisterForm />}
